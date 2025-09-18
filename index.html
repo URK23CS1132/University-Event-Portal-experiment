@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Fest Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header and Fixed Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="logo.jpg" alt="Tech Fest Logo" class="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#register">Register</a></li>
+                <li><a href="#utilities">Utilities</a></li>
+            </ul>
+            <div class="login-box">
+                <a href="#login" class="login-btn">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section id="banner" class="hero-banner">
+            <div class="banner-content">
+                <h1>Ignite the Future at our Tech Fest!</h1>
+                <p>Join us for a celebration of innovation and technology.</p>
+                <a href="#register" class="cta-button">Register Now</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container">
+            <h2 class="section-title">About the Fest</h2>
+            <p>
+                Our annual Tech Fest is a hub for students to showcase their skills, attend workshops,
+                and network with industry experts. Prepare for a full day of coding competitions,
+                innovative project demonstrations, and engaging seminars.
+            </p>
+        </section>
+
+        <!-- Responsive Image Gallery -->
+        <section id="gallery" class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="image-gallery">
+                <img src="image1.png" alt="Gallery Image 1">
+                <img src="assets/image2.png" alt="Gallery Image 2">
+                <img src="assets/image3.png" alt="Gallery Image 3">
+                <img src="assets/image4.png" alt="Gallery Image 4">
+                <img src="assets/image5.png" alt="Gallery Image 5">
+                <img src="assets/image6.png" alt="Gallery Image 6">
+            </div>
+        </section>
+
+        <!-- Registration Section with Single Form -->
+        <section id="register" class="container">
+            <h2 class="section-title">Online Registration</h2>
+            
+            <form action="/serverlogic" method="post" id="reg-form">
+                <fieldset>
+                    <legend>Personal and Contact Information</legend>
+                    <div class="form-group">
+                        <label for="reg-name">Full Name:</label>
+                        <input type="text" id="reg-name" name="fullname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email:</label>
+                        <input type="email" id="reg-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Phone:</label>
+                        <input type="tel" id="reg-phone" name="phone" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password:</label>
+                        <input type="password" id="reg-password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-college">College:</label>
+                        <input type="text" id="reg-college" name="college" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Event Details</legend>
+                    <p>Choose your primary event (select one):</p>
+                    <div class="form-group">
+                        <input type="radio" id="event-coding" name="event-choice" value="coding-challenge" required>
+                        <label for="event-coding">Coding Challenge</label>
+                        
+                        <input type="radio" id="event-robotics" name="event-choice" value="robotics-workshop">
+                        <label for="event-robotics">Robotics Workshop</label>
+                    </div>
+
+                    <p>Your preferences (select at least four):</p>
+                    <div class="form-group preferences-group">
+                        <input type="checkbox" id="pref-ai" name="preferences" value="ai-seminar" required>
+                        <label for="pref-ai">AI Seminar</label>
+                        
+                        <input type="checkbox" id="pref-ml" name="preferences" value="ml-workshop">
+                        <label for="pref-ml">Machine Learning Workshop</label>
+                        
+                        <input type="checkbox" id="pref-vr" name="preferences" value="vr-gaming">
+                        <label for="pref-vr">VR Gaming</label>
+                        
+                        <input type="checkbox" id="pref-cyber" name="preferences" value="cybersecurity-talk">
+                        <label for="pref-cyber">Cybersecurity Talk</label>
+                        
+                        <input type="checkbox" id="pref-design" name="preferences" value="ui-ux-design">
+                        <label for="pref-design">UI/UX Design Session</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Additional Information</legend>
+                    <div class="form-group">
+                        <label for="reg-photo">Upload your passport photo:</label>
+                        <input type="file" id="reg-photo" name="photo" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-comments">Comments:</label>
+                        <textarea id="reg-comments" name="comments" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-tshirt">T-shirt Size:</label>
+                        <select id="reg-tshirt" name="tshirt-size" required>
+                            <option value="">--Please choose an option--</option>
+                            <option value="xs">XS</option>
+                            <option value="s">S</option>
+                            <option value="m">M</option>
+                            <option value="l">L</option>
+                            <option value="xl">XL</option>
+                            <option value="xxl">XXL</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <div class="progress-container">
+                    <label for="registration-progress">Form Completion Progress:</label>
+                    <progress id="registration-progress" value="0" max="100"></progress>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit">Submit Registration</button>
+                    <button type="reset">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Client-side Utilities Section -->
+        <section id="utilities" class="container">
+            <h2 class="section-title">Calculators & Utilities</h2>
+            <div class="utility-flex">
+                <!-- BMI Calculator (Plain JavaScript) -->
+                <div class="utility-card">
+                    <h3>BMI Calculator</h3>
+                    <div class="form-group">
+                        <label for="bmi-weight">Weight (kg):</label>
+                        <input type="number" id="bmi-weight" name="bmi-weight">
+                    </div>
+                    <div class="form-group">
+                        <label for="bmi-height">Height (cm):</label>
+                        <input type="number" id="bmi-height" name="bmi-height">
+                    </div>
+                    <button id="calc-bmi-btn">Calculate BMI</button>
+                    <p class="result-display" id="bmi-result"></p>
+                </div>
+
+                <!-- Currency Converter (jQuery) -->
+                <div class="utility-card">
+                    <h3>Currency Converter</h3>
+                    <div class="form-group">
+                        <label for="usd-amount">USD Amount:</label>
+                        <input type="number" id="usd-amount" name="usd-amount">
+                    </div>
+                    <p>Converted to INR: <span id="inr-result">0.00</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="container">
+            <h2 class="section-title">Login</h2>
+            <form action="/login" method="post" class="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" name="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" name="login-password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Tech Fest. All rights reserved.</p>
+    </footer>
+
+    <!-- jQuery and custom script files -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
